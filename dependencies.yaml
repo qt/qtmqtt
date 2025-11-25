@@ -3,5 +3,5 @@ dependencies:
     ref: 3e8c1f2e456cef9e4a9f711e96caa11b2cd430b6
     required: true
   ../tqtc-qtdeclarative:
-    ref: 2b4bdbb11e2e30475a9bd89b4722ec03c417a0a3
+    ref: f4d8f60985869e3b7e54e09e2e0a2b664d503b72
     required: true
