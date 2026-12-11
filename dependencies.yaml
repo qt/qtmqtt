@@ -1,10 +1,10 @@
 dependencies:
   ../qtbase:
-    ref: 07ad4374886fb5527883fe2da9a757cf35d880b6
+    ref: acc6be71e8d120acee1500eb089e1415a3fde926
     required: true
   ../qtdeclarative:
-    ref: 92b2e1e2ba87cfb8910e18f4f56409a9a22df0be
+    ref: d7e8513b4c303d5e53d727953924fcff69fe52c3
     required: true
   ../qtwebsockets:
-    ref: 8e3cf58172d168bd09064b3cec402393864a57e9
+    ref: 8725ce87be07aaf6c29b4ba8213e3f88da197a17
     required: false
