@@ -4,9 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(simplemqttclient LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTOUIC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -14,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/mqtt/simpleclient")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Mqtt Network Widgets)
+
+qt_standard_project_setup()
 
 qt_add_executable(simplemqttclient
     main.cpp
@@ -29,18 +28,18 @@ target_compile_definitions(simplemqttclient PUBLIC
     QT_DEPRECATED_WARNINGS
 )
 
-target_link_libraries(simplemqttclient PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Mqtt
-    Qt::Network
+target_link_libraries(simplemqttclient PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Mqtt
+    Qt6::Network
 )
 
-target_link_libraries(simplemqttclient PUBLIC Qt::Widgets)
+target_link_libraries(simplemqttclient PRIVATE Qt6::Widgets)
 
 if((QT_MAJOR_VERSION GREATER 4))
-    target_link_libraries(simplemqttclient PUBLIC
-        Qt::Widgets
+    target_link_libraries(simplemqttclient PRIVATE
+        Qt6::Widgets
     )
 endif()
 
