@@ -4,8 +4,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(websocketsubscription LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 if(NOT DEFINED INSTALL_EXAMPLESDIR)
     set(INSTALL_EXAMPLESDIR "examples")
 endif()
@@ -13,6 +11,8 @@ endif()
 set(INSTALL_EXAMPLEDIR "${INSTALL_EXAMPLESDIR}/mqtt/websocketsubscription")
 
 find_package(Qt6 REQUIRED COMPONENTS Core Mqtt WebSockets)
+
+qt_standard_project_setup()
 
 qt_add_executable(websocketsubscription
     clientsubscription.cpp clientsubscription.h
@@ -29,10 +29,10 @@ target_compile_definitions(websocketsubscription PUBLIC
     QT_DEPRECATED_WARNINGS
 )
 
-target_link_libraries(websocketsubscription PUBLIC
-    Qt::Core
-    Qt::Mqtt
-    Qt::WebSockets
+target_link_libraries(websocketsubscription PRIVATE
+    Qt6::Core
+    Qt6::Mqtt
+    Qt6::WebSockets
 )
 
 install(TARGETS websocketsubscription
